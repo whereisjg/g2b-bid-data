@@ -1,4 +1,4 @@
-[일일] 2026-11-25~2026-11-28 (개찰일 2026-11-25~2026-11-27): 목록 272 · 신규 80 → 저장 79 (누적 호출 349)
+[일일] 2026-11-26~2026-11-29 (개찰일 2026-11-26~2026-11-27): 목록 176 · 신규 0 → 저장 0 (누적 호출 1)
 Traceback (most recent call last):
   File "/home/runner/work/g2b-bid-data/g2b-bid-data/collect_nation.py", line 137, in <module>
     main()
