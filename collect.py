@@ -38,7 +38,35 @@ class Budget(Exception):
     pass
 
 
+class RangeError(RuntimeError):
+    """조회 기간이 길다는 오류(07 '입력범위값 초과') — call()이 기간을 나눠 다시 조회"""
+
+
+def api_error(op, j):
+    """새 오류 형식 {"nkoneps.com.response.ResponseError": {"header": {...}}} (2026-11-10부터, 못 알아채면 0건으로 처리됨)"""
+    for k, v in j.items():
+        if "Error" in k and isinstance(v, dict):
+            h = v.get("header") or {}
+            return (RangeError if h.get("resultCode") == "07" else RuntimeError)(f"{op} 오류 {h.get('resultCode')} {h.get('resultMsg', '')}")
+    return None
+
+
 def call(op, base=BASE, **params):
+    """조회 기간(inqryBgnDt~inqryEndDt)이 길어 '입력범위값 초과'면 반으로 나눠 다시 조회 (2026-11-29: 1일은 정상, 7일·21일은 오류)"""
+    try:
+        return _call(op, base, **params)
+    except RangeError:
+        if "inqryBgnDt" not in params: raise
+        f = "%Y%m%d%H%M"
+        b, e = datetime.strptime(params["inqryBgnDt"], f), datetime.strptime(params["inqryEndDt"], f)
+        if e - b <= timedelta(hours=2): raise
+        m = b + (e - b) / 2
+        m = m.replace(second=0, microsecond=0)
+        return (call(op, base, **{**params, "inqryEndDt": m.strftime(f)})
+                + call(op, base, **{**params, "inqryBgnDt": (m + timedelta(minutes=1)).strftime(f)}))
+
+
+def _call(op, base=BASE, **params):
     global calls
     p = {"serviceKey": KEY, "type": "json", "pageNo": 1, "numOfRows": 999, **params}
     out = []
@@ -56,6 +84,8 @@ def call(op, base=BASE, **params):
             except Exception as e:
                 if not net.retry(i, e):
                     raise RuntimeError(f"{op} 실패: {e} / {r.text[:300] if r is not None else ''}")
+        e = api_error(op, j)
+        if e: raise e
         err = (j.get("OpenAPI_ServiceResponse") or {}).get("cmmMsgHeader")
         if err: raise RuntimeError(f"{op} 오류 {err.get('returnReasonCode')} {err.get('returnAuthMsg') or err.get('errMsg')}")
         hdr = j.get("response", {}).get("header", {})
