@@ -5,6 +5,7 @@
 """
 import csv, os, time, requests
 import net
+import collect   # api_error (새 오류 형식)
 from pathlib import Path
 KEY = os.environ["DATA_GO_KR_KEY"]
 B = "https://apis.data.go.kr/1230000/ad/BidPublicInfoService"
@@ -20,6 +21,8 @@ def get(op, **p):
             j = r.json(); break
         except Exception as e:
             if not net.retry(i, e): raise
+    e = collect.api_error(op, j)   # 새 오류 형식도 오류로 (0건으로 넘어가지 않게)
+    if e: raise e
     err = (j.get("OpenAPI_ServiceResponse") or {}).get("cmmMsgHeader")
     if err: raise RuntimeError(f"{op} 오류 {err.get('returnReasonCode')} {err.get('returnAuthMsg') or err.get('errMsg')}")
     hdr = j.get("response", {}).get("header", {})
