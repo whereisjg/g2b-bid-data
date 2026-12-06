@@ -1,18 +1,4 @@
-오류: getBidPblancListInfoCnstwk 오류 04 HTTP 에러
-오류: getBidPblancListInfoCnstwk 오류 04 HTTP 에러
-오류: getBidPblancListInfoCnstwk 오류 04 HTTP 에러
-오류: getBidPblancListInfoCnstwkBsisAmount 오류 04 HTTP 에러
-오류: getBidPblancListInfoCnstwk 오류 04 HTTP 에러
-오류: getBidPblancListInfoCnstwkBsisAmount 오류 04 HTTP 에러
-오류: getBidPblancListInfoCnstwkBsisAmount 오류 04 HTTP 에러
-오류: getBidPblancListInfoCnstwkBsisAmount 오류 04 HTTP 에러
-오류: getBidPblancListInfoCnstwkBsisAmount 오류 04 HTTP 에러
-오류: getBidPblancListInfoCnstwkBsisAmount 오류 04 HTTP 에러
-오류: getBidPblancListInfoCnstwkBsisAmount 오류 04 HTTP 에러
-오류: getBidPblancListInfoCnstwkBsisAmount 오류 04 HTTP 에러
-오류: getBidPblancListInfoCnstwkBsisAmount 오류 04 HTTP 에러
-오류: getBidPblancListInfoCnstwkBsisAmount 오류 04 HTTP 에러
-[일일] 2026-12-02~2026-12-05 (개찰일 2026-12-02~2026-12-04): 목록 403 · 신규 101 → 저장 87 (누적 호출 468)
+[일일] 2026-12-03~2026-12-06 (개찰일 2026-12-03~2026-12-04): 목록 247 · 신규 13 → 저장 13 (누적 호출 70)
 Traceback (most recent call last):
   File "/home/runner/work/g2b-bid-data/g2b-bid-data/collect_nation.py", line 137, in <module>
     main()
