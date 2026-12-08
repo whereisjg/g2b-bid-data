@@ -1,6 +1,2 @@
-공고정보 미보유(A값 또는 하한율) 공고 19 건
-오류 R26BK01864186 RuntimeError
-오류 R26BK01863737 RuntimeError
-오류 R26BK01869020 RuntimeError
-오류 R26BK01870998 RuntimeError
-저장 15 건 / 호출 36
+공고정보 미보유(A값 또는 하한율) 공고 24 건
+저장 24 건 / 호출 48
