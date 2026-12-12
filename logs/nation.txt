@@ -1,16 +1,2 @@
-[일일] 2026-12-08~2026-12-11 (개찰일 2026-12-08~2026-12-10): 목록 717 · 신규 266 → 저장 265 (누적 호출 1290)
-Traceback (most recent call last):
-  File "/home/runner/work/g2b-bid-data/g2b-bid-data/collect_nation.py", line 137, in <module>
-    main()
-  File "/home/runner/work/g2b-bid-data/g2b-bid-data/collect_nation.py", line 125, in main
-    window(s, cur - timedelta(days=1), "과거", have, pos_rows)
-  File "/home/runner/work/g2b-bid-data/g2b-bid-data/collect_nation.py", line 99, in window
-    row, pos = summarize(b, comp, prices, A, rate)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/g2b-bid-data/g2b-bid-data/collect_nation.py", line 61, in summarize
-    p = M.positions(no, {no: prices}, {no: comp})
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/g2b-bid-data/g2b-bid-data/analysis/position.py", line 64, in positions
-    dev = max(abs(float(x["bsisPlnprc"]) / B - 1) for x in pr if x.get("bsisPlnprc")) * 100
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-ValueError: max() iterable argument is empty
+오류: getOpengResultListInfoCnstwkPPSSrch 실패: HTTPSConnectionPool(host='apis.data.go.kr', port=443): Max retries exceeded with url: /1230000/as/ScsbidInfoService/getOpengResultListInfoCnstwkPPSSrch?serviceKey=***&type=json&pageNo=1&numOfRows=999&inqryDiv=2&indstrytyCd=0037&inqryBgnDt=202612090000&inqryEndDt=202612122359 (Caused by ConnectTimeoutError(<HTTPSConnection(host='apis.data.go.kr', port=443) at 0x70665d039670>, 'Connection to apis.data.go.kr timed out. (connect timeout=30)')) / 
+총 호출 6회 / 위치 저장 0건 / 과거 진행 위치: 2024-12-29
