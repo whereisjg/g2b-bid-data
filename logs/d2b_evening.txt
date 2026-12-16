@@ -1,2 +1,2 @@
 오류: getFcltyCmpetBidResultMnufList 실패: ReadTimeout
-총 호출 65회 / 과거 진행 위치: 2025-07-01
+총 호출 11회 / 과거 진행 위치: 2025-07-01
