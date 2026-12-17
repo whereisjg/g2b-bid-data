@@ -1,4 +1,16 @@
-[일일] 2026-12-13~2026-12-16 (개찰일 2026-12-14~2026-12-15): 목록 388 · 신규 243 → 저장 233 (누적 호출 1383)
-[과거] 2024-12-22~2024-12-28 (개찰일 2024-12-23~2024-12-30): 목록 624 · 신규 587 → 저장 0 (누적 호출 1384)
-마감 시각 도달 (1384회). 다음 실행에서 이어서.
-총 호출 1384회 / 위치 저장 227건 / 과거 진행 위치: 2024-12-29
+[일일] 2026-12-14~2026-12-17 (개찰일 2026-12-14~2026-12-16): 목록 577 · 신규 194 → 저장 182 (누적 호출 1042)
+Traceback (most recent call last):
+  File "/home/runner/work/g2b-bid-data/g2b-bid-data/collect_nation.py", line 137, in <module>
+    main()
+  File "/home/runner/work/g2b-bid-data/g2b-bid-data/collect_nation.py", line 125, in main
+    window(s, cur - timedelta(days=1), "과거", have, pos_rows)
+  File "/home/runner/work/g2b-bid-data/g2b-bid-data/collect_nation.py", line 99, in window
+    row, pos = summarize(b, comp, prices, A, rate)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/g2b-bid-data/g2b-bid-data/collect_nation.py", line 61, in summarize
+    p = M.positions(no, {no: prices}, {no: comp})
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/g2b-bid-data/g2b-bid-data/analysis/position.py", line 64, in positions
+    dev = max(abs(float(x["bsisPlnprc"]) / B - 1) for x in pr if x.get("bsisPlnprc")) * 100
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: max() iterable argument is empty
