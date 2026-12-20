@@ -351,3 +351,4 @@ kst,event,result,sec
 2026-12-20 03:43,schedule,ok,2.6
 2026-12-20 07:28,schedule,ConnectTimeout,20.3
 2026-12-20 10:18,schedule,ok,2.6
+2026-12-20 14:05,workflow_dispatch,ok,2.8
