@@ -359,3 +359,4 @@ kst,event,result,sec
 2026-12-21 03:44,schedule,ok,2.8
 2026-12-21 07:41,schedule,ok,2.4
 2026-12-21 11:28,schedule,ok,3.7
+2026-12-21 14:05,workflow_dispatch,ok,3.1
