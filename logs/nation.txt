@@ -1,15 +1,2 @@
-[일일] 2026-12-21~2026-12-24 (개찰일 2026-12-21~2026-12-23): 목록 423 · 신규 139 → 저장 135 (누적 호출 748)
-오류: getOpengResultListInfoCnstwkPreparPcDetail 오류 04 HTTP 에러
-오류: getOpengResultListInfoOpengCompt 오류 04 HTTP 에러
-오류: getOpengResultListInfoOpengCompt 오류 04 HTTP 에러
-오류: getOpengResultListInfoOpengCompt 오류 04 HTTP 에러
-오류: getOpengResultListInfoOpengCompt 오류 04 HTTP 에러
-오류: getOpengResultListInfoOpengCompt 오류 04 HTTP 에러
-오류: getOpengResultListInfoOpengCompt 오류 04 HTTP 에러
-오류: getOpengResultListInfoOpengCompt 오류 04 HTTP 에러
-오류: getOpengResultListInfoOpengCompt 오류 04 HTTP 에러
-오류: getOpengResultListInfoOpengCompt 오류 04 HTTP 에러
-오류: getOpengResultListInfoOpengCompt 오류 04 HTTP 에러
-[과거] 2024-12-22~2024-12-28 (개찰일 2024-12-23~2024-12-30): 목록 624 · 신규 518 → 저장 122 (누적 호출 1439)
-마감 시각 도달 (1439회). 다음 실행에서 이어서.
-총 호출 1439회 / 위치 저장 256건 / 과거 진행 위치: 2024-12-29
+오류: getOpengResultListInfoCnstwkPPSSrch 실패: HTTPSConnectionPool(host='apis.data.go.kr', port=443): Max retries exceeded with url: /1230000/as/ScsbidInfoService/getOpengResultListInfoCnstwkPPSSrch?serviceKey=***&type=json&pageNo=1&numOfRows=999&inqryDiv=2&indstrytyCd=0037&inqryBgnDt=202612220000&inqryEndDt=202612252359 (Caused by ConnectTimeoutError(<HTTPSConnection(host='apis.data.go.kr', port=443) at 0x7f96dc126b10>, 'Connection to apis.data.go.kr timed out. (connect timeout=30)')) / 
+총 호출 6회 / 위치 저장 0건 / 과거 진행 위치: 2024-12-29
