@@ -1,5 +1,4 @@
-[일일] 2026-12-25~2026-12-28 (개찰일 -~-): 목록 0 · 신규 0 → 저장 0 (누적 호출 1)
-오류: getOpengResultListInfoOpengCompt 실패: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without re
+[일일] 2026-12-26~2026-12-29 (개찰일 2026-12-28~2026-12-28): 목록 89 · 신규 86 → 저장 86 (누적 호출 470)
 Traceback (most recent call last):
   File "/home/runner/work/g2b-bid-data/g2b-bid-data/collect_nation.py", line 137, in <module>
     main()
