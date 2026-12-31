@@ -10,7 +10,7 @@ import collect, d2b
 KST = timezone(timedelta(hours=9))
 OUT = Path(__file__).parent / "data" / "upcoming.json"
 G2B = "https://apis.data.go.kr/1230000/ad/BidPublicInfoService"
-DAYS = 7   # 마감이 이 기간 안인 공고만
+DAYS = 9   # 마감이 이 기간 안인 공고만 — 추천 범위(7일 뒤 19:01) + 저장본이 하루 넘게 지났을 때까지 (2027-01-01: 7일이라 01/08 마감 공고가 저장본에 없었음)
 
 
 def main():
@@ -21,7 +21,10 @@ def main():
 
     lst = collect.call("getBidPblancListInfoCnstwk", base=G2B, inqryDiv=1,
                        inqryBgnDt=(now - timedelta(days=21)).strftime("%Y%m%d0000"), inqryEndDt=now.strftime("%Y%m%d%H%M"))
-    for b in lst:   # 강원 현장 + 마감 전 (나머지 판단은 recommend.py가 그대로 함)
+    last = {}   # 공고번호별 마지막 차수만 (마감이 연기되면 앞 차수의 옛 마감일로 계산되지 않게)
+    for b in lst:
+        if b.get("bidNtceOrd", "000") >= last.get(b["bidNtceNo"], {}).get("bidNtceOrd", ""): last[b["bidNtceNo"]] = b
+    for b in last.values():   # 강원 현장 + 마감 전 (나머지 판단은 recommend.py가 그대로 함)
         where = f"{b.get('cnstrtsiteRgnNm', '')} {b.get('ntceInsttNm', '')} {b.get('dminsttNm', '')}"
         if ("강원" in where or "춘천" in where) and now.strftime("%Y-%m-%d %H:%M") < b.get("bidClseDt", "")[:16] <= end:
             snap["g2b"].append(b)
@@ -35,11 +38,12 @@ def main():
             snap["g2b_detail"][k] = v
     print(f"나라장터 {len(snap['g2b'])}건 · 호출 {collect.calls}회")
 
-    try:   # 국방: 실패해도 나라장터 목록은 저장
-        for x in d2b.notices(now.strftime("%Y%m%d"), (now + timedelta(days=10)).strftime("%Y%m%d")):
+    try:   # 국방(경쟁입찰 + 공개수의 전기공사): 실패해도 나라장터 목록은 저장
+        for x in d2b.notices(now.strftime("%Y%m%d"), (now + timedelta(days=DAYS + 3)).strftime("%Y%m%d"), nego=True):
             if not now.strftime("%Y-%m-%d %H:%M") < d2b.dt(x.get("biddocPresentnClosDt", ""))[:16] <= end: continue
             k = f"{x['cntrwkNo']}|{x['pblancOdr']}"
-            d = old.get("d2b_detail", {}).get(k) or d2b.detail(x)
+            d = old.get("d2b_detail", {}).get(k)
+            if not d or not float(d.get("scsbidLwltRt") or 0): d = d2b.detail(x)   # 하한율·A값은 공고 며칠 뒤 올라옴 → 비어 있으면 다시 조회
             snap["d2b"].append(x)
             if d: snap["d2b_detail"][k] = d
         print(f"국방 {len(snap['d2b'])}건 · 호출 {d2b.calls}회")
