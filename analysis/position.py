@@ -61,7 +61,9 @@ def positions(no, prices, bidders):
     if not pr or len(bd) < 5: return None
     B = float(pr[0]["bssamt"] or 0); E = float(pr[0]["plnprc"] or 0)
     if not B or not E: return None
-    dev = max(abs(float(x["bsisPlnprc"]) / B - 1) for x in pr if x.get("bsisPlnprc")) * 100
+    devs = [abs(float(x["bsisPlnprc"]) / B - 1) for x in pr if x.get("bsisPlnprc")]
+    if not devs: return None   # 복수예비가격 없는 공고 (전국 수집이 이 오류로 12월 대부분 멈췄음, 2027-01-01)
+    dev = max(devs) * 100
     rng = 2 if dev <= 2.05 else 3
     nt = NOTICES.get(no) or {}
     R = nt.get("rate")
