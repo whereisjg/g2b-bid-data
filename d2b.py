@@ -36,17 +36,24 @@ def get(base, op, **p):
         page += 1
 
 
-def notices(begin, end):
-    """개찰일 begin~end(YYYYMMDD) 시설 경쟁입찰 공고 중 공사, 공사번호별 최종 차수만"""
+def notices(begin, end, nego=False):
+    """개찰일 begin~end(YYYYMMDD) 시설 경쟁입찰 공고 중 공사, 공사번호별 최종 차수만
+    nego=True면 진행 중인 시설 공개수의(소액 수의) 전기공사도 — 견적서 제출 마감을 투찰마감 필드로, _kind='공개수의' (upcoming.json용)"""
     last = {}
     for x in get(PB, "getFcltyCmpetBidPblancList", opengDateBegin=begin, opengDateEnd=end):
         if x.get("busiDivs") != "공사" or "취소" in x.get("pblancSe", ""): continue
+        k = x["cntrwkNo"]
+        if k not in last or int(x["pblancOdr"] or 0) > int(last[k]["pblancOdr"] or 0): last[k] = x
+    for x in get(PB, "getFcltyOthbcVltrnNtatPlanList", opengDateBegin=begin, opengDateEnd=end) if nego else []:
+        if x.get("busiDivs") != "공사" or x.get("progrsSttus") != "진행중" or not any(w in x.get("cntrwkNm", "") for w in ELEC_WORDS): continue
+        x = dict(x, biddocPresentnClosDt=x.get("prqudoPresentnClosDt", ""), bidPartcptRegistClosDt="", _kind="공개수의")
         k = x["cntrwkNo"]
         if k not in last or int(x["pblancOdr"] or 0) > int(last[k]["pblancOdr"] or 0): last[k] = x
     return list(last.values())
 
 
 def detail(x):
+    if x.get("_kind") == "공개수의": return nego_detail(x)
     d = get(PB, "getFcltyCmpetBidPblancDetail", pblancYear=x["pblancYear"], pblancSeCode=x["pblancSeCode"], pblancNo=x["pblancNo"],
             pblancOdr=x["pblancOdr"], cntrwkNo=x["cntrwkNo"], orntCode=x["orntCode"])
     return d[0] if d else None
