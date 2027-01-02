@@ -444,3 +444,4 @@ kst,event,result,sec
 2027-01-02 23:04,workflow_dispatch,ok,2.8
 2027-01-03 00:38,schedule,ok,3.4
 2027-01-03 03:18,workflow_dispatch,ok,2.4
+2027-01-03 05:59,schedule,ConnectTimeout,20.3
